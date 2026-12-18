@@ -1,0 +1,1620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LendFlow helps you estimate loan payments and explore practical financing tips before you borrow.">
+  <meta name="theme-color" content="#0b1730">
+  <title>LendFlow — Make your next money move with clarity</title>
+  <style>
+    :root {
+      --navy-950: #081326;
+      --navy-900: #0b1730;
+      --navy-800: #122442;
+      --navy-700: #1b3459;
+      --blue-600: #3568dc;
+      --blue-500: #4c7ff0;
+      --blue-100: #eaf0ff;
+      --ink: #152238;
+      --muted: #64748b;
+      --line: #e5eaf2;
+      --surface: #ffffff;
+      --surface-soft: #f5f7fb;
+      --green: #087f5b;
+      --green-bg: #e8f7f1;
+      --amber: #9a5b00;
+      --amber-bg: #fff6e5;
+      --shadow: 0 18px 48px rgba(13, 31, 61, .10);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      color: #fff;
+      background: rgba(8, 19, 38, .96);
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 37px;
+      height: 37px;
+      border-radius: 12px;
+      color: white;
+      font-size: .9rem;
+      font-weight: 900;
+      background: linear-gradient(145deg, #5b8aff, #3159c5);
+      box-shadow: 0 7px 18px rgba(66, 115, 234, .35);
+    }
+
+    .brand span:last-child { color: #eaf0ff; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #c8d3e5;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .nav-cta {
+      color: #fff !important;
+      background: var(--blue-600);
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255,255,255,.24);
+      background: transparent;
+      color: white;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .hero {
+      overflow: hidden;
+      position: relative;
+      color: white;
+      background:
+        radial-gradient(ellipse at 82% 14%, rgba(75, 125, 232, .26), transparent 33%),
+        radial-gradient(ellipse at 8% 100%, rgba(33, 85, 171, .25), transparent 40%),
+        linear-gradient(125deg, var(--navy-950), var(--navy-800));
+      padding: 88px 0 96px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 530px;
+      height: 530px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      right: -180px;
+      top: -250px;
+      box-shadow: 0 0 0 42px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.018);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 54px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #b9ceff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: #78a0ff;
+    }
+
+    h1 {
+      margin: 18px 0 20px;
+      max-width: 650px;
+      font-size: clamp(2.6rem, 5.1vw, 4.45rem);
+      line-height: 1.06;
+      letter-spacing: -.06em;
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      color: #c5d1e4;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin: 0 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 13px 19px;
+      font-weight: 750;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--blue-500);
+      color: white;
+      box-shadow: 0 9px 24px rgba(54, 104, 220, .28);
+    }
+
+    .btn-primary:hover { background: #3f70e0; }
+
+    .btn-ghost {
+      color: #edf3ff;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.05);
+    }
+
+    .btn-dark {
+      background: var(--navy-900);
+      color: white;
+    }
+
+    .hero-note {
+      margin-top: 24px;
+      color: #97a9c6;
+      font-size: .84rem;
+    }
+
+    .preview-card {
+      max-width: 440px;
+      margin-left: auto;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.97);
+      color: var(--ink);
+      box-shadow: 0 28px 75px rgba(0,0,0,.30);
+      transform: rotate(1.5deg);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .preview-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2fc48d;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .preview-payment {
+      padding: 22px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .preview-payment small {
+      display: block;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .preview-payment strong {
+      display: block;
+      font-size: 2.6rem;
+      letter-spacing: -.06em;
+      margin-top: 4px;
+    }
+
+    .preview-payment strong span {
+      font-size: 1rem;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    .preview-rows {
+      display: grid;
+      gap: 14px;
+      padding-top: 18px;
+    }
+
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      font-size: .9rem;
+    }
+
+    .preview-row span:first-child { color: var(--muted); }
+    .preview-row strong { font-weight: 750; }
+
+    .preview-bar {
+      height: 8px;
+      border-radius: 20px;
+      background: #e9eef8;
+      margin-top: 19px;
+      overflow: hidden;
+    }
+
+    .preview-bar span {
+      display: block;
+      height: 100%;
+      width: 68%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4c7ff0, #83a5ff);
+    }
+
+    .trust-strip {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .trust-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      padding: 23px 0;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      color: #44536a;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .trust-icon {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      color: var(--blue-600);
+      background: var(--blue-100);
+      font-size: 1rem;
+    }
+
+    section { scroll-margin-top: 90px; }
+
+    .section { padding: 88px 0; }
+    .section-soft { background: var(--surface-soft); }
+
+    .section-heading {
+      max-width: 680px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      display: block;
+      color: var(--blue-600);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .74rem;
+      font-weight: 850;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: var(--navy-900);
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      letter-spacing: -.05em;
+      line-height: 1.12;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .calculator-layout {
+      display: grid;
+      grid-template-columns: 1fr .83fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-pad { padding: 28px; }
+
+    .panel-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .panel-title h3 {
+      margin: 0 0 5px;
+      color: var(--navy-900);
+      font-size: 1.25rem;
+      letter-spacing: -.03em;
+    }
+
+    .panel-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .mini-label {
+      color: var(--blue-600);
+      background: var(--blue-100);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: .72rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 15px;
+    }
+
+    .field { min-width: 0; }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: #34445c;
+      font-size: .83rem;
+      font-weight: 750;
+      margin-bottom: 8px;
+    }
+
+    .field label span {
+      color: #8a97aa;
+      font-weight: 550;
+    }
+
+    .input-wrap { position: relative; }
+
+    .input-prefix, .input-suffix {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8995a7;
+      font-size: .93rem;
+      pointer-events: none;
+    }
+
+    .input-prefix { left: 13px; }
+    .input-suffix { right: 13px; }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 47px;
+      border: 1px solid #dce3ed;
+      border-radius: 10px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      padding: 10px 13px;
+      transition: border .15s, box-shadow .15s;
+    }
+
+    .field.has-prefix input { padding-left: 29px; }
+    .field.has-suffix input { padding-right: 36px; }
+
+    .field input:focus, .field select:focus {
+      border-color: #6790ee;
+      box-shadow: 0 0 0 3px rgba(76,127,240,.13);
+    }
+
+    .field small {
+      display: block;
+      color: #8490a3;
+      font-size: .75rem;
+      margin-top: 6px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 23px;
+      flex-wrap: wrap;
+    }
+
+    .form-actions .btn { min-width: 180px; }
+
+    .form-error {
+      color: #b42318;
+      font-size: .83rem;
+      min-height: 20px;
+      margin: 10px 0 0;
+    }
+
+    .result-panel {
+      position: sticky;
+      top: 98px;
+      overflow: hidden;
+    }
+
+    .result-head {
+      padding: 25px 27px;
+      color: white;
+      background: linear-gradient(135deg, var(--navy-900), #1c3764);
+    }
+
+    .result-head span {
+      color: #bac9e3;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    .result-head strong {
+      display: block;
+      font-size: 2.8rem;
+      letter-spacing: -.06em;
+      line-height: 1.2;
+      margin: 7px 0 3px;
+    }
+
+    .result-head small { color: #aebed8; }
+
+    .result-body { padding: 22px 27px 25px; }
+
+    .result-lines { display: grid; gap: 15px; }
+
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: .9rem;
+    }
+
+    .result-line span { color: var(--muted); }
+    .result-line strong { color: var(--navy-900); }
+
+    .result-divider {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 20px 0;
+    }
+
+    .result-footnote {
+      background: var(--surface-soft);
+      border-radius: 11px;
+      padding: 13px;
+      color: #66758b;
+      font-size: .78rem;
+      line-height: 1.55;
+    }
+
+    .result-empty {
+      padding: 14px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .advice-layout {
+      display: grid;
+      grid-template-columns: .78fr 1.22fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .advice-intro {
+      color: #c8d5e9;
+      background: linear-gradient(150deg, var(--navy-900), #1d3b68);
+      border-radius: var(--radius);
+      padding: 30px;
+      min-height: 100%;
+    }
+
+    .advice-intro .section-kicker { color: #9db9ff; }
+
+    .advice-intro h3 {
+      color: white;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      margin: 0 0 15px;
+    }
+
+    .advice-intro p {
+      color: #c2d0e4;
+      font-size: .91rem;
+      margin: 0 0 20px;
+    }
+
+    .privacy-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding-top: 18px;
+      color: #aebed6;
+      font-size: .79rem;
+    }
+
+    .advice-form { padding: 27px; }
+    .advice-form .panel-title { margin-bottom: 20px; }
+
+    .advice-results { margin-top: 23px; }
+
+    .advice-empty {
+      padding: 20px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 13px;
+      background: #fbfcfe;
+      color: var(--muted);
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    .tip-list { display: grid; gap: 12px; }
+
+    .tip {
+      display: grid;
+      grid-template-columns: 37px 1fr;
+      gap: 13px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .tip-number {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      color: var(--blue-600);
+      background: var(--blue-100);
+      font-weight: 850;
+    }
+
+    .tip h4 {
+      margin: 0 0 4px;
+      color: var(--navy-900);
+      font-size: .94rem;
+    }
+
+    .tip p {
+      margin: 0;
+      color: #637188;
+      font-size: .84rem;
+      line-height: 1.6;
+    }
+
+    .tip-tag {
+      display: inline-block;
+      color: var(--green);
+      font-size: .69rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 4px;
+    }
+
+    .advice-warning {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      color: #74520e;
+      background: var(--amber-bg);
+      font-size: .78rem;
+      line-height: 1.55;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 39px;
+      height: 39px;
+      color: var(--blue-600);
+      background: var(--blue-100);
+      border-radius: 12px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .step-card h3 {
+      color: var(--navy-900);
+      font-size: 1.08rem;
+      margin: 0 0 8px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: .88rem;
+      margin: 0;
+    }
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+      padding: 36px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .about-box p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .about-points { display: grid; gap: 13px; }
+
+    .about-point {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      color: #40516a;
+      font-size: .9rem;
+    }
+
+    .check { color: var(--green); font-weight: 900; }
+
+    footer {
+      color: #b7c5da;
+      background: var(--navy-950);
+      padding: 36px 0;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 25px;
+    }
+
+    .footer-copy {
+      max-width: 540px;
+      font-size: .82rem;
+      color: #91a2bd;
+      margin-top: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #c6d2e4;
+      font-size: .84rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      margin-top: 27px;
+      padding-top: 18px;
+      color: #7f91ad;
+      font-size: .76rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .preview-card { margin: 0; max-width: 520px; transform: none; }
+      .calculator-layout, .advice-layout { grid-template-columns: 1fr; }
+      .result-panel { position: static; }
+      .advice-intro { min-height: 0; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav { height: 66px; }
+      .menu-toggle { display: inline-flex; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 18px 17px;
+        background: var(--navy-950);
+        border-top: 1px solid rgba(255,255,255,.1);
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 8px; }
+      .nav-cta { text-align: center; margin-top: 5px; }
+      .hero { padding: 64px 0 68px; }
+      .hero-copy { font-size: 1rem; }
+      .trust-items { grid-template-columns: 1fr; gap: 13px; }
+      .trust-item { justify-content: flex-start; }
+      .section { padding: 67px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .panel-pad, .advice-form { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; gap: 15px; }
+      .result-head, .result-body { padding-left: 21px; padding-right: 21px; }
+      .steps { grid-template-columns: 1fr; }
+      .about-box { grid-template-columns: 1fr; padding: 24px; gap: 23px; }
+      .footer-main { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="LendFlow home">
+        <span class="brand-mark">LF</span>
+        <span>LendFlow</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+        aria-expanded="false" aria-controls="navLinks">Menu</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#advice">Get advice</a>
+        <a href="#how-it-works">How it works</a>
+        <a class="nav-cta" href="#calculator">Plan a payment <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">A clearer way to plan</span>
+          <h1>Make your next money move with <span style="color:#8eafff">clarity.</span></h1>
+          <p class="hero-copy">
+            Explore what a loan could cost, understand the numbers behind a monthly
+            payment, and get practical tips to help you think through your next step.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calculator">
+              Try the payment calculator <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="#advice">Explore financing tips</a>
+          </div>
+
+          <p class="hero-note">Free educational tools. No account required.</p>
+        </div>
+
+        <div class="preview-card" aria-label="Illustrative monthly payment preview">
+          <div class="preview-top">
+            <span><i class="preview-dot"></i>Payment snapshot</span>
+            <span>Example</span>
+          </div>
+
+          <div class="preview-payment">
+            <small>Estimated monthly payment</small>
+            <strong>$391.32<span> / month</span></strong>
+          </div>
+
+          <div class="preview-rows">
+            <div class="preview-row"><span>Example loan amount</span><strong>$20,000</strong></div>
+            <div class="preview-row"><span>Example APR</span><strong>6.5%</strong></div>
+            <div class="preview-row"><span>Example term</span><strong>60 months</strong></div>
+          </div>
+
+          <div class="preview-bar"><span></span></div>
+          <p style="margin:9px 0 0;color:#8290a5;font-size:.72rem">
+            Illustration only — not a loan offer or quote.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="LendFlow features">
+      <div class="container trust-items">
+        <div class="trust-item"><span class="trust-icon">⌗</span>Transparent payment estimates</div>
+        <div class="trust-item"><span class="trust-icon">✦</span>Practical, input-based tips</div>
+        <div class="trust-item"><span class="trust-icon">▣</span>Your numbers stay in your browser</div>
+      </div>
+    </div>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">01 / Payment calculator</span>
+          <h2>Know the payment before you commit.</h2>
+          <p>
+            Enter a loan amount, annual interest rate, and repayment term to estimate
+            your monthly payment and total borrowing cost.
+          </p>
+        </div>
+
+        <div class="calculator-layout">
+          <div class="panel panel-pad">
+            <div class="panel-title">
+              <div>
+                <h3>Loan details</h3>
+                <p>Adjust the numbers to compare scenarios.</p>
+              </div>
+              <span class="mini-label">LIVE ESTIMATE</span>
+            </div>
+
+            <form id="calculatorForm" novalidate>
+              <div class="form-grid">
+                <div class="field has-prefix">
+                  <label for="loanAmount">Loan amount <span>USD</span></label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input id="loanAmount" name="loanAmount" type="number"
+                      min="1" max="100000000" step="100" value="20000"
+                      inputmode="decimal" required>
+                  </div>
+                  <small>The amount borrowed, not the purchase price.</small>
+                </div>
+
+                <div class="field has-suffix">
+                  <label for="interestRate">Annual interest rate <span>APR</span></label>
+                  <div class="input-wrap">
+                    <input id="interestRate" name="interestRate" type="number"
+                      min="0" max="50" step="0.01" value="6.5"
+                      inputmode="decimal" required>
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <small>Enter 0 for an interest-free example.</small>
+                </div>
+
+                <div class="field">
+                  <label for="loanTerm">Loan term</label>
+                  <select id="loanTerm" name="loanTerm">
+                    <option value="12">1 year (12 months)</option>
+                    <option value="24">2 years (24 months)</option>
+                    <option value="36">3 years (36 months)</option>
+                    <option value="48">4 years (48 months)</option>
+                    <option value="60" selected>5 years (60 months)</option>
+                    <option value="72">6 years (72 months)</option>
+                    <option value="84">7 years (84 months)</option>
+                    <option value="120">10 years (120 months)</option>
+                    <option value="180">15 years (180 months)</option>
+                    <option value="240">20 years (240 months)</option>
+                    <option value="360">30 years (360 months)</option>
+                  </select>
+                  <small>Longer terms usually mean more interest overall.</small>
+                </div>
+
+                <div class="field">
+                  <label for="paymentFrequency">Payment frequency</label>
+                  <select id="paymentFrequency" name="paymentFrequency"
+                    disabled aria-describedby="frequencyHelp">
+                    <option>Monthly</option>
+                  </select>
+                  <small id="frequencyHelp">This calculator uses monthly payments.</small>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                  Calculate payment <span aria-hidden="true">→</span>
+                </button>
+                <button class="btn btn-dark" type="reset" id="resetCalculator">Reset</button>
+              </div>
+
+              <p class="form-error" id="calculatorError" role="alert" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="panel result-panel" aria-live="polite" aria-label="Estimated payment results">
+            <div class="result-head">
+              <span>Estimated monthly payment</span>
+              <strong id="monthlyPayment">$391.32</strong>
+              <small id="resultSubline">Based on 60 monthly payments</small>
+            </div>
+
+            <div class="result-body">
+              <div class="result-lines">
+                <div class="result-line"><span>Amount borrowed</span><strong id="principalResult">$20,000.00</strong></div>
+                <div class="result-line"><span>Total interest</span><strong id="interestResult">$3,479.20</strong></div>
+                <div class="result-line"><span>Total of payments</span><strong id="totalResult">$23,479.20</strong></div>
+                <div class="result-line"><span>Number of payments</span><strong id="termResult">60</strong></div>
+              </div>
+
+              <hr class="result-divider">
+
+              <div class="result-footnote">
+                Estimate assumes a fixed annual rate, equal monthly payments, and no
+                taxes, fees, insurance, or extra payments. Actual lender terms may differ.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="advice">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">02 / Personalized tips</span>
+          <h2>Turn your numbers into a plan.</h2>
+          <p>
+            Share a few optional budget estimates and LendFlow will create five
+            practical tips based on the information you enter.
+          </p>
+        </div>
+
+        <div class="advice-layout">
+          <div class="advice-intro">
+            <span class="section-kicker">A little more context</span>
+            <h3>Good decisions start with the full picture.</h3>
+            <p>
+              A monthly payment is only one part of borrowing. Your regular expenses,
+              other debt payments, and savings matter too.
+            </p>
+            <p>
+              Use the calculator first, then enter the estimated monthly payment below
+              to make your tips more relevant.
+            </p>
+
+            <div class="privacy-note">
+              <span aria-hidden="true">◈</span>
+              <span>
+                <strong>Privacy first.</strong> Your entries are processed in this page
+                only. LendFlow does not send or save your financial inputs.
+              </span>
+            </div>
+          </div>
+
+          <div class="panel advice-form">
+            <div class="panel-title">
+              <div>
+                <h3>Your monthly picture</h3>
+                <p>Use estimates; you do not need to enter personal details.</p>
+              </div>
+              <span class="mini-label">5 TIPS</span>
+            </div>
+
+            <form id="adviceForm" novalidate>
+              <div class="form-grid">
+                <div class="field has-prefix">
+                  <label for="monthlyIncome">Monthly take-home income <span>Optional</span></label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input id="monthlyIncome" type="number" min="0"
+                      max="100000000" step="50" placeholder="e.g. 3500" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="field has-prefix">
+                  <label for="monthlyExpenses">Monthly essential expenses <span>Optional</span></label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input id="monthlyExpenses" type="number" min="0"
+                      max="100000000" step="50" placeholder="e.g. 1800" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="field has-prefix">
+                  <label for="existingDebt">Other monthly debt payments <span>Optional</span></label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input id="existingDebt" type="number" min="0"
+                      max="100000000" step="25" placeholder="e.g. 250" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="field has-prefix">
+                  <label for="availableSavings">Savings available <span>Optional</span></label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input id="availableSavings" type="number" min="0"
+                      max="100000000" step="50" placeholder="e.g. 2000" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="borrowingGoal">What are you planning for?</label>
+                  <select id="borrowingGoal">
+                    <option value="car">A vehicle</option>
+                    <option value="home">A home</option>
+                    <option value="education">Education</option>
+                    <option value="personal">A personal expense</option>
+                    <option value="other">Something else</option>
+                  </select>
+                </div>
+
+                <div class="field has-prefix">
+                  <label for="plannedPayment">Estimated monthly payment <span>USD</span></label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input id="plannedPayment" type="number" min="0"
+                      max="100000000" step="1" placeholder="Use calculator result" inputmode="decimal">
+                  </div>
+                  <small>
+                    <button type="button" id="useCalculatorResult"
+                      style="border:0;padding:0;background:none;color:var(--blue-600);font-weight:800;cursor:pointer;text-decoration:underline">
+                      Use my calculator result
+                    </button>
+                  </small>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                  Generate my 5 tips <span aria-hidden="true">→</span>
+                </button>
+                <button class="btn btn-dark" type="reset" id="resetAdvice">Clear</button>
+              </div>
+
+              <p class="form-error" id="adviceError" role="alert" aria-live="polite"></p>
+            </form>
+
+            <div class="advice-results" id="adviceResults" aria-live="polite">
+              <div class="advice-empty">
+                Your five tips will appear here after you select
+                <strong>Generate my 5 tips</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">03 / How it works</span>
+          <h2>Three simple steps to more clarity.</h2>
+          <p>
+            LendFlow makes the math easier to explore so you can ask better questions
+            before making a financial decision.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Enter your loan details</h3>
+            <p>
+              Choose an amount, an annual interest rate, and a repayment term to
+              calculate an estimated monthly payment.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Review the full cost</h3>
+            <p>
+              Look beyond the monthly payment. Compare the total amount paid and the
+              interest over the life of the loan.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Explore your five tips</h3>
+            <p>
+              Use optional budget estimates to generate practical reminders tailored
+              to the numbers you entered.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="about">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <span class="section-kicker">About LendFlow</span>
+            <h2 style="font-size:2rem">Understand the numbers. Make informed choices.</h2>
+            <p>
+              LendFlow is an educational project designed to make basic financing
+              concepts easier to explore. It brings a payment estimator and a simple
+              tip generator together in one place.
+            </p>
+          </div>
+
+          <div class="about-points">
+            <div class="about-point">
+              <span class="check">✓</span>
+              <span>Clear payment estimates using a standard fixed-rate loan formula.</span>
+            </div>
+            <div class="about-point">
+              <span class="check">✓</span>
+              <span>Five practical tips based on the optional information entered by the user.</span>
+            </div>
+            <div class="about-point">
+              <span class="check">✓</span>
+              <span>No account, sign-up, or financial information upload required.</span>
+            </div>
+            <div class="about-point">
+              <span class="check">✓</span>
+              <span>Designed to encourage comparison and thoughtful planning, not rushed decisions.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="#home">
+            <span class="brand-mark">LF</span>
+            <span>LendFlow</span>
+          </a>
+          <p class="footer-copy">
+            Educational financing tools to help you explore estimated payments and
+            think through borrowing costs.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#calculator">Calculator</a>
+          <a href="#advice">Advice</a>
+          <a href="#about">About</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> LendFlow. Student educational project.</span>
+        <span>Estimates only — not a loan offer, financial advice, or a substitute for a lender's disclosures.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+
+      const money = (value) => new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+
+      const wholeMoney = (value) => new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      }).format(value);
+
+      let latestPayment = null;
+
+      function calculateLoan(principal, annualRate, months) {
+        const monthlyRate = annualRate / 100 / 12;
+
+        const rawPayment = monthlyRate === 0
+          ? principal / months
+          : principal * monthlyRate /
+            (1 - Math.pow(1 + monthlyRate, -months));
+
+        // Display and total estimates use a cent-rounded monthly installment.
+        // A real lender may adjust the final installment by a few cents.
+        const payment = Math.round((rawPayment + Number.EPSILON) * 100) / 100;
+        const total = payment * months;
+
+        return {
+          payment,
+          total,
+          interest: Math.max(0, total - principal),
+          months
+        };
+      }
+
+      function updateCalculator(event) {
+        if (event) event.preventDefault();
+
+        const principal = Number($('loanAmount').value);
+        const annualRate = Number($('interestRate').value);
+        const months = Number($('loanTerm').value);
+        const error = $('calculatorError');
+
+        error.textContent = '';
+
+        if (!Number.isFinite(principal) || principal <= 0 || principal > 100000000) {
+          error.textContent = 'Enter a loan amount greater than $0 and no more than $100,000,000.';
+          return;
+        }
+
+        if (!Number.isFinite(annualRate) || annualRate < 0 || annualRate > 50) {
+          error.textContent = 'Enter an annual interest rate from 0% to 50%.';
+          return;
+        }
+
+        if (!Number.isFinite(months) || months < 1) {
+          error.textContent = 'Choose a valid loan term.';
+          return;
+        }
+
+        const result = calculateLoan(principal, annualRate, months);
+
+        if (!Number.isFinite(result.payment) || result.payment <= 0) {
+          error.textContent = 'Those values could not be calculated. Please check your entries.';
+          return;
+        }
+
+        latestPayment = result.payment;
+
+        $('monthlyPayment').textContent = money(result.payment);
+        $('resultSubline').textContent =
+          `Based on ${months.toLocaleString('en-US')} monthly payments`;
+        $('principalResult').textContent = money(principal);
+        $('interestResult').textContent = money(result.interest);
+        $('totalResult').textContent = money(result.total);
+        $('termResult').textContent = months.toLocaleString('en-US');
+      }
+
+      $('calculatorForm').addEventListener('submit', updateCalculator);
+
+      $('resetCalculator').addEventListener('click', () => {
+        window.setTimeout(() => {
+          latestPayment = null;
+          updateCalculator();
+        }, 0);
+      });
+
+      $('useCalculatorResult').addEventListener('click', () => {
+        if (latestPayment === null) updateCalculator();
+
+        if (latestPayment !== null) {
+          $('plannedPayment').value = latestPayment.toFixed(2);
+        }
+      });
+
+      const getOptionalNumber = (id) => {
+        const raw = $(id).value.trim();
+
+        if (raw === '') return null;
+
+        const value = Number(raw);
+
+        if (!Number.isFinite(value) || value < 0 || value > 100000000) {
+          throw new Error('Please enter valid non-negative amounts in the budget fields.');
+        }
+
+        return value;
+      };
+
+      function generateTips(event) {
+        event.preventDefault();
+
+        $('adviceError').textContent = '';
+
+        let income, expenses, debt, savings, payment;
+
+        try {
+          income = getOptionalNumber('monthlyIncome');
+          expenses = getOptionalNumber('monthlyExpenses');
+          debt = getOptionalNumber('existingDebt');
+          savings = getOptionalNumber('availableSavings');
+          payment = getOptionalNumber('plannedPayment');
+        } catch (error) {
+          $('adviceError').textContent = error.message;
+          return;
+        }
+
+        if (income !== null && income === 0) {
+          $('adviceError').textContent =
+            'If you enter monthly income, use an amount greater than $0.';
+          return;
+        }
+
+        if (income !== null && expenses !== null && expenses > income) {
+          $('adviceError').textContent =
+            'Your essential expenses are higher than the take-home income entered. Check those estimates before generating tips.';
+          return;
+        }
+
+        const goal = $('borrowingGoal').value;
+        const tips = [];
+
+        const costKnown =
+          expenses !== null || debt !== null || payment !== null;
+
+        const knownCosts =
+          (expenses ?? 0) + (debt ?? 0) + (payment ?? 0);
+
+        const leftover =
+          income === null ? null : income - knownCosts;
+
+        // Tip 1: Budget check
+        if (income !== null && costKnown) {
+          if (leftover < 0) {
+            tips.push({
+              tag: 'Budget check',
+              title: 'Rework the monthly budget first',
+              body: `The amounts entered are about ${wholeMoney(Math.abs(leftover))} more than the take-home income entered. Review expenses and existing commitments before taking on another payment.`
+            });
+          } else if (leftover < income * 0.10) {
+            tips.push({
+              tag: 'Budget check',
+              title: 'Protect your monthly cushion',
+              body: `The numbers leave about ${wholeMoney(leftover)} after the costs entered. That may leave little room for surprises, so consider a lower payment or a different timeline.`
+            });
+          } else {
+            tips.push({
+              tag: 'Budget check',
+              title: 'Keep room in the budget',
+              body: `The numbers leave about ${wholeMoney(leftover)} after the costs entered. Keep part of that cushion available for changing bills, savings, and unexpected expenses instead of committing all of it to a loan.`
+            });
+          }
+        } else {
+          tips.push({
+            tag: 'Budget check',
+            title: 'Build a complete monthly picture',
+            body: 'Add take-home income, essential expenses, and existing debt payments to see how a new payment could fit. Use realistic monthly averages rather than your best month.'
+          });
+        }
+
+        // Tip 2: Payment fit
+        if (payment !== null && income !== null) {
+          const share = payment / income * 100;
+
+          const tone = share > 15
+            ? 'A payment of about ' + share.toFixed(1) +
+              '% of take-home income may put pressure on the rest of your budget. Compare a lower loan amount or a less expensive option.'
+            : 'A payment of about ' + share.toFixed(1) +
+              '% of take-home income is only one part of the picture. Check it alongside essentials, other debts, savings, and irregular expenses.';
+
+          tips.push({
+            tag: 'Payment fit',
+            title: 'Check the payment against take-home pay',
+            body: tone + ' There is no single percentage that works for every household.'
+          });
+        } else {
+          tips.push({
+            tag: 'Payment fit',
+            title: 'Compare the payment with take-home pay',
+            body: 'Use the calculator, then compare the estimated payment with monthly take-home income and the bills you already have. A payment that looks small on its own can feel different alongside other commitments.'
+          });
+        }
+
+        // Tip 3: Goal-specific advice
+        if (goal === 'car') {
+          tips.push({
+            tag: 'Your goal',
+            title: 'Include the full cost of owning a vehicle',
+            body: 'A vehicle budget can include insurance, fuel, maintenance, registration, parking, and repairs in addition to the loan payment. Estimate those costs before deciding what payment fits.'
+          });
+        } else if (goal === 'home') {
+          tips.push({
+            tag: 'Your goal',
+            title: 'Look beyond the mortgage payment',
+            body: 'Homeownership can also involve property taxes, homeowners insurance, utilities, maintenance, and possible association fees. Make room for those costs when comparing options.'
+          });
+        } else if (goal === 'education') {
+          tips.push({
+            tag: 'Your goal',
+            title: 'Compare the total education cost',
+            body: 'Check grants, scholarships, savings, and available school-based aid before borrowing. Compare interest, fees, repayment start dates, and the total amount due for each option.'
+          });
+        } else if (goal === 'personal') {
+          tips.push({
+            tag: 'Your goal',
+            title: 'Check whether the expense can be planned another way',
+            body: 'Compare borrowing with saving over time, adjusting the purchase, or delaying it. Consider fees and the total repayment cost, not only how quickly the funds are available.'
+          });
+        } else {
+          tips.push({
+            tag: 'Your goal',
+            title: 'Match the loan to the purpose',
+            body: 'Borrow only what is needed for the goal. Check that the repayment period makes sense for what you are financing and compare the full cost across options.'
+          });
+        }
+
+        // Tip 4: Borrowing cost
+        tips.push({
+          tag: 'Borrowing cost',
+          title: 'Compare total interest and fees',
+          body: 'A lower monthly payment can come from a longer repayment term and may cost more overall. Compare APR, fees, total payments, and whether the rate is fixed or variable.'
+        });
+
+        // Tip 5: Savings
+        if (savings !== null && expenses !== null) {
+          const monthsCovered =
+            expenses > 0 ? savings / expenses : Infinity;
+
+          if (monthsCovered < 1) {
+            tips.push({
+              tag: 'Savings',
+              title: 'Keep some savings available',
+              body: 'The savings entered cover less than one month of essential expenses. Before using savings for an upfront payment, consider keeping money available for emergencies and near-term costs.'
+            });
+          } else {
+            tips.push({
+              tag: 'Savings',
+              title: 'Avoid using every dollar of savings',
+              body: `The savings entered cover about ${monthsCovered.toFixed(1)} months of essential expenses. Think about keeping a reserve for unexpected costs instead of putting all available savings toward the purchase.`
+            });
+          }
+        } else {
+          tips.push({
+            tag: 'Savings',
+            title: 'Plan for unexpected expenses',
+            body: 'Consider what savings you would still have after any upfront payment. A cash reserve can help with unexpected bills without relying on additional borrowing.'
+          });
+        }
+
+        // Display exactly five tips.
+        const selected = tips.slice(0, 5);
+
+        $('adviceResults').innerHTML = `
+          <div class="tip-list">
+            ${selected.map((tip, index) => `
+              <article class="tip">
+                <div class="tip-number">${index + 1}</div>
+                <div>
+                  <span class="tip-tag">${tip.tag}</span>
+                  <h4>${tip.title}</h4>
+                  <p>${tip.body}</p>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+          <div class="advice-warning">
+            These are general educational prompts based on the entries above,
+            not personalized financial advice or a recommendation to borrow.
+            Consider comparing offers and reviewing the full terms before making a decision.
+          </div>
+        `;
+      }
+
+      $('adviceForm').addEventListener('submit', generateTips);
+
+      $('resetAdvice').addEventListener('click', () => {
+        window.setTimeout(() => {
+          $('adviceResults').innerHTML =
+            '<div class="advice-empty">Your five tips will appear here after you select <strong>Generate my 5 tips</strong>.</div>';
+
+          $('adviceError').textContent = '';
+        }, 0);
+      });
+
+      // Mobile navigation
+      $('menuToggle').addEventListener('click', () => {
+        const nav = $('navLinks');
+        const open = nav.classList.toggle('open');
+
+        $('menuToggle').setAttribute('aria-expanded', String(open));
+      });
+
+      $('navLinks').querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          $('navLinks').classList.remove('open');
+          $('menuToggle').setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Footer year
+      $('year').textContent = String(new Date().getFullYear());
+
+      // Calculate the default example when the page loads.
+      updateCalculator();
+    })();
+  </script>
+</body>
+</html>
+
+
